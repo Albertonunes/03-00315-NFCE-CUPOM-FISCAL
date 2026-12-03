@@ -145,7 +145,11 @@ begin
       SQL.Add('        GESTOR_CLIENTE B ON A.COD_CLIENTE = B.COD_CLIENTE                                                   ');
       SQL.Add('WHERE   (A.POSICAO = ''APROVADO'')                                                                          ');
       SQL.Add('        AND (A.FILIAL = :FILIAL)                                                                            ');
-
+      if Copy(DmdPrincipal.QryParamsIMPRESSAO.Value,96,1) = '1' then
+      begin
+        SQL.Add('AND (A.TIPO = ''1'')                                            ');
+        //ParamByName('PED').AsInteger  := cx_pedido.EditValue;
+      end;
       if DmdPrincipal.QryParamsPEDIDO_INDIVIDUAL.Value = 'S' then
          ParamByName('FILIAL').AsInteger := DmdPrincipal.qryEMPRESASDIAG_EMPRESA.Value
       else

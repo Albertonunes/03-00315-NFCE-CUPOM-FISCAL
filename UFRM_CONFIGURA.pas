@@ -1647,7 +1647,10 @@ begin
                                   // bcMasterCard bcVisa
 
             end;
-
+            if (QryFiltroDuplicataNF_TIPOPAG.Value = '99') then
+            begin
+              xPag := 'OUTROS';
+            end;
             (*
             xPag      := '';
             tpIntegra := tiNaoInformado;//tiPagNaoIntegrado tiPagIntegrado tiNaoInformado
